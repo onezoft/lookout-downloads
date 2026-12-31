@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookout for Dota 2</title>
+<meta name="description" content="A small coach for Dota 2. It tells you what to buy, what to level, where to stand and what is about to happen, while you play. Free, in beta, for Windows.">
+<meta property="og:title" content="Lookout: a coach for Dota 2 that stays small">
+<meta property="og:description" content="What to buy, what to level, where to stand and what is about to happen, while you play. Free, in beta, for Windows.">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Grenze;font-weight:700;font-display:swap;src:url(fonts/grenze-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:800;font-display:swap;src:url(fonts/alegreya-sans-latin-800-normal.woff2) format('woff2')}
+:root{--ink:#eef3ea;--soft:#c3d3cd;--deep:#0f2427;--mid:#17363a;--mint:#a5e6cd;--clay:#3a1f1d;--orange:#ff9d4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);color-scheme:dark;font:400 18px/1.5 'Alegreya Sans',Calibri,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2{font-family:Grenze,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:21px;font-weight:800;line-height:1.2;margin:0 0 4px}
+p{margin:0;max-width:62ch}
+.in{max-width:1180px;margin:auto}
+.band{padding:clamp(48px,7vw,92px) max(5vw,20px)}
+nav{position:absolute;z-index:2;inset:0 0 auto;padding:20px max(5vw,20px)}
+nav .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+nav b{font:700 27px/1 Grenze,Georgia,serif;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav a{padding:10px 0}
+.hero{position:relative;overflow:hidden;min-height:min(760px,100svh);display:grid;align-items:center;padding:112px max(5vw,20px) 64px}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero p{font-size:21px;margin:18px 0 28px;max-width:36ch}
+.get{display:inline-block;background:var(--orange);color:#201006;font-weight:800;font-size:21px;text-decoration:none;padding:15px 28px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.get:hover{background:#ffb273}
+.hero small{display:block;font-size:16px;margin-top:14px;color:var(--soft)}
+.cards{display:grid;gap:18px;justify-items:start}
+.card{display:flex;background:var(--clay);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-weight:700;line-height:1.25}
+.card i{flex:none;width:36px;display:grid;place-items:center;background:var(--c)}
+.card i svg{width:22px;height:22px}
+.card div{padding:11px 20px 12px 14px}
+.card strong{display:block;font-weight:800;font-size:19px}
+.card strong.name{font:700 23px/1.15 Grenze,Georgia,serif}
+.card span{display:block;font-size:17px;color:#e6dcd5}
+.card:nth-child(2){margin-left:12%}.card:nth-child(4){margin-left:8%}
+.do{background:var(--mint);color:#0d2422}
+.do .in{display:grid;gap:36px}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 44px}
+dt{font-weight:800;font-size:21px;line-height:1.2;margin-bottom:4px}dd{margin:0;max-width:44ch}
+.start{background:var(--mid)}
+.start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
+ol{margin:0;padding:0 0 0 1.4em;display:grid;gap:22px}
+li::marker{font:700 25px Grenze,Georgia,serif;color:var(--mint)}
+li{padding-left:8px}
+.trust .in{display:grid;gap:32px}
+.trust .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 44px;color:var(--soft)}
+.trust h3{color:var(--ink)}
+footer{padding:28px max(5vw,20px) 40px;background:#0a191b;color:var(--soft);font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+@media(max-width:820px){.hero .in,.start .in{grid-template-columns:minmax(0,1fr)}.hero{padding-top:128px}}
+@media(max-width:460px){nav b{flex-basis:100%}.card:nth-child(n){margin-left:0}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Lookout</b><a href="#does">What it does</a><a href="#start">Get started</a><a href="#touches">What it touches</a></div></nav>
+<header class="hero">
+<svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0f2c35"/><stop offset="1" stop-color="#2d6a68"/></linearGradient><linearGradient id="r" x2="0" y2="1"><stop stop-color="#5fb5a6"/><stop offset="1" stop-color="#1d565c"/></linearGradient>
+<g id="t"><path d="M0-150C24-112 44-84 46-54 34-58 26-56 22-50 40-30 58-12 60 14 20 28-20 28-60 14-58-12-40-30-22-50-26-56-34-58-46-54-44-84-24-112 0-150Z"/><path d="M-7 14H7V44H-7Z"/></g></defs>
+<path fill="url(#s)" d="M0 0H1440V800H0Z"/><circle cx="1130" cy="150" r="58" fill="#e4f3dc"/><circle cx="1152" cy="138" r="52" fill="#143741"/>
+<path fill="#24595b" d="M0 430C160 350 250 380 390 330 520 285 620 372 770 350 930 326 1010 250 1160 292 1290 326 1360 290 1440 306V800H0Z"/>
+<path fill="#1b484c" d="M0 520C200 450 330 500 520 462 720 424 860 500 1040 452 1200 410 1330 452 1440 430V800H0Z"/>
+<g fill="#143b40"><use href="#t" transform="translate(90 500)"/><use href="#t" transform="translate(210 486) scale(.8)"/><use href="#t" transform="translate(1290 440) scale(.9)"/><use href="#t" transform="translate(1390 462) scale(1.15)"/><use href="#t" transform="translate(700 470) scale(.7)"/><use href="#t" transform="translate(775 480) scale(.9)"/></g>
+<path fill="#123337" d="M0 590C260 520 480 580 760 545 1010 514 1210 560 1440 520V800H0Z"/>
+<path fill="url(#r)" d="M800 545C900 580 720 620 800 668 880 712 700 750 640 800H1130C1120 740 1010 720 980 672 950 622 960 580 850 541Z"/>
+<path fill="none" stroke="#a5e6cd" stroke-width="3" stroke-linecap="round" opacity=".55" d="M826 590h54M800 640h70M868 700h84M790 752h96M930 770h70"/>
+<g transform="translate(60 0)"><path fill="#0b2023" d="M556 610l16-190-20-14v-46h22v18h18v-18h26v18h18v-18h22v46l-20 14 16 190Z"/><path fill="#1a3f43" d="M646 420l16 190h-24l-14-190Z"/><path fill="#ffb867" d="M598 446c12 0 14 12 14 34h-28c0-22 2-34 14-34Z"/></g>
+<g fill="#0a1e21"><use href="#t" transform="translate(40 690) scale(1.7)"/><use href="#t" transform="translate(190 740) scale(1.4)"/><use href="#t" transform="translate(1390 700) scale(1.8)"/><use href="#t" transform="translate(1240 760) scale(1.3)"/></g>
+<path fill="#0a1e21" d="M0 730C180 700 360 740 560 776L640 800H0ZM1440 720C1310 720 1190 760 1130 800H1440Z"/>
+</svg>
+<div class="in"><div>
+<h1>A coach for Dota&nbsp;2 that stays small</h1>
+<p>What to buy, what to level, where to stand and what is about to happen, while you play.</p>
+<a class="get" id="download" href="https://github.com/onezoft/lookout-downloads/releases/latest/download/Lookout.exe">Download for Windows</a>
+<small>Free, in beta. 64-bit Windows 10 or 11.</small>
+</div>
+<div class="cards" role="group" aria-label="Examples of the cards Lookout shows">
+<div class="card" style="--c:#7fd08a"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10201a" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path fill="#10201a" stroke="none" d="M12 7l4 5-4 5-4-5Z"/></svg></i><div><strong class="name">Black King Bar</strong><span>Their magic damage is what kills you</span></div></div>
+<div class="card" style="--c:#c39bf0"><i><svg viewBox="0 0 24 24" fill="#10201a"><path d="M12 3l9 10h-5v4H8v-4H3ZM8 19h8v3H8Z"/></svg></i><div><strong class="name">Fade Bolt</strong><span>60% do this, or Telekinesis</span></div></div>
+<div class="card" style="--c:#ff9d4d"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10201a" stroke-width="3" stroke-linecap="round"><path d="M4 4l14 14M20 4L6 18M3 15l6 6M21 15l-6 6"/></svg></i><div><strong>Stay behind your front line</strong><span>They have two heroes who jump in</span></div></div>
+<div class="card" style="--c:#7fd08a"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10201a" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path fill="#10201a" stroke="none" d="M12 7l4 5-4 5-4-5Z"/></svg></i><div><strong>52 last hits at 10:00: on pace</strong><span>45 to 63 is usual for this hero</span></div></div>
+</div></div>
+</header>
+<main>
+<section class="band do" id="does"><div class="in">
+<h2>Help from the first item to the last fight</h2>
+<dl>
+<div><dt>Before the match</dt><dd>Starting items and the first skill points for your hero.</dd></div>
+<div><dt>While you play</dt><dd>The next item and why, the next skill point and talent, neutral items, rune and Roshan timers, and when to push or back off.</dd></div>
+<div><dt>In fights</dt><dd>What to use first, on whom, and where to stand.</dd></div>
+<div><dt>When you die</dt><dd>What went wrong and what to do about it.</dd></div>
+<div><dt>After the match</dt><dd>What cost you most, how you compare with other players of your hero, and one habit to work on.</dd></div>
+<div><dt>If you like, ask Claude</dt><dd>Ask by voice or typing and get an answer from your own match. Off until you add your own key from Anthropic, who bill you for what you use.</dd></div>
+</dl>
+<p>You choose how much of this you see. Every part can be turned off.</p>
+</div></section>
+<section class="band start" id="start"><div class="in">
+<div><h2>Get started</h2><p style="margin-top:14px">It’s one file, with nothing to install. To see it before a match, press <b>Play the demo</b>.</p></div>
+<ol>
+<li><h3>Download and run Lookout.exe</h3></li>
+<li><h3>Windows will warn you</h3><p>The app isn’t signed with a bought certificate. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+<li><h3>Connect it to Dota 2</h3><p>Its window shows the two steps: one launch option in Steam, and Borderless Window in Dota’s video settings.</p></li>
+<li><h3>Keep it up to date</h3><p>Right-click Lookout’s icon next to the clock and choose <b>Check for updates</b>. Your settings, recordings and summaries stay.</p></li>
+</ol>
+</div></section>
+<section class="band trust" id="touches"><div class="in">
+<h2>What it touches, and what it doesn’t</h2>
+<div class="three">
+<div><h3>The game</h3><p>What it knows about the match comes from Valve’s official feed, Game State Integration. It never reads the game’s memory and never sends the game any input. Nobody outside Valve can guarantee how Valve treats any app.</p></div>
+<div><h3>Your screen</h3><p>It looks only if you ask it to. Two switches, both off at first and both only for the pick phase: one reads your position, the other saves pictures on your PC.</p></div>
+<div><h3>Your matches</h3><p>They stay on your PC. Lookout goes online for item pictures and the list of patches from Valve, for updates from GitHub, and for the voices or Claude if you turn those on.</p></div>
+</div></div></section>
+</main>
+<footer><div class="in"><p>Lookout isn’t made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.</p><a href="https://github.com/onezoft/lookout-downloads/releases">All versions</a></div></footer>
+</body>
+</html>
