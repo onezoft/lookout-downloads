@@ -6,6 +6,8 @@
 
 64-bit Windows 10 or 11. One file, nothing to install.
 
+Website: [onezoft.github.io/lookout-downloads](https://onezoft.github.io/lookout-downloads/)
+
 ![Four of Lookout's cards: an item with the reason for it, the next skill point, a farm check at 10 minutes, and where to stand in a fight](cards.png)
 
 ## What it does
