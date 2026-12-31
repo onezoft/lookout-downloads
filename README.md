@@ -1,17 +1,38 @@
 # Lookout
 
-A small overlay for Dota 2: timers, calls and hero advice the game doesn't show, plus a summary after each match. In beta.
+**A coach for Dota 2 that stays small.** It tells you what to buy, what to level, where to stand and what is about to happen, while you play. After the match it tells you what cost you most. Free, in beta.
 
-Everything it knows about the match comes from Valve's official feed, Game State Integration. It never reads the game's memory or sends the game any input. Nobody outside Valve can guarantee how Valve treats any app.
+### [Download for Windows](https://github.com/onezoft/lookout-downloads/releases/latest/download/Lookout.exe)
 
-## Get it
+64-bit Windows 10 or 11. One file, nothing to install.
 
-1. Download `Lookout.exe` from the [newest release](https://github.com/onezoft/lookout-downloads/releases/latest). It needs 64-bit Windows 10 or 11.
-2. Run it. Windows will warn you, because the app isn't signed with a bought certificate: choose **More info**, then **Run anyway**.
-3. Follow the steps in its window to connect it to Dota 2.
+![Four of Lookout's cards: an item with the reason for it, the next skill point, a farm check at 10 minutes, and where to stand in a fight](cards.png)
 
-## Update it
+## What it does
 
-Right-click Lookout's icon next to the clock and choose **Check for updates**. Your settings, recordings and summaries stay.
+- **Before the match:** starting items and the first skill points for your hero.
+- **While you play:** the next item and why, the next skill point and talent, neutral items, rune and Roshan timers, and calls such as when to push or to back off.
+- **In fights:** what to use first, on whom, and where to stand.
+- **When you die:** what went wrong and what to do about it.
+- **After the match:** what cost you most, how you compare with other players of your hero, and one habit to work on.
+- **If you like:** ask a question by voice or by typing and Claude answers from your match. This is off until you turn it on and add your own key from Anthropic, who bill you for what you use.
+
+You choose how much of this you see, and every part can be turned off.
+
+## Get started
+
+1. Download `Lookout.exe` and run it.
+2. Windows warns you, because the app isn't signed with a bought certificate. Choose **More info**, then **Run anyway**.
+3. Follow the steps in its window to connect it to Dota 2: one launch option in Steam, and Borderless Window in Dota's video settings.
+
+To see it first, press **Play the demo**.
+
+**To update:** right-click Lookout's icon next to the clock and choose **Check for updates**. Your settings, recordings and summaries stay.
+
+## What it touches
+
+- What it knows about the match comes from Valve's official feed, Game State Integration. It never reads the game's memory and never sends the game any input. Nobody outside Valve can guarantee how Valve treats any app.
+- It looks at your screen only if you ask it to. There are two switches, both off at first and both only for the pick phase: one reads your position, the other saves pictures on your PC.
+- Your matches stay on your PC. It goes online for item pictures and the list of patches from Valve, for updates from this page, and for the voices or Claude if you turn those on.
 
 This page only holds the finished app. Lookout isn't made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.
