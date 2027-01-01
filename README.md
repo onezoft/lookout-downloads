@@ -12,11 +12,11 @@ Website: [onezoft.github.io/lookout-downloads](https://onezoft.github.io/lookout
 
 ## What it does
 
-- **Before the match:** starting items and the first skill points for your hero.
+- **Before the match:** which hero to pick, if you let it read the picks from your screen, then starting items and the first skill points for your hero.
 - **While you play:** the next item and why, the next skill point and talent, neutral items, rune and Roshan timers, and calls such as when to push or to back off.
 - **In fights:** what to use first, on whom, and where to stand.
 - **When you die:** what went wrong and what to do about it.
-- **After the match:** what cost you most, how you compare with other players of your hero, and one habit to work on.
+- **After the match:** what cost you most, how you compare with other players of your rank, whether you are getting better, and one habit to work on.
 - **If you like:** ask a question by voice or by typing and Claude answers from your match. This is off until you turn it on and add your own key from Anthropic, who bill you for what you use.
 
 You choose how much of this you see, and every part can be turned off.
@@ -34,7 +34,7 @@ To see it first, press **Play the demo**.
 ## What it touches
 
 - What it knows about the match comes from Valve's official feed, Game State Integration. It never reads the game's memory and never sends the game any input. Nobody outside Valve can guarantee how Valve treats any app.
-- It looks at your screen only if you ask it to. There are two switches, both off at first and both only for the pick phase: one reads your position, the other saves pictures on your PC.
+- It looks at your screen only if you ask it to. There are three switches, all off at first and all only for the pick phase: one reads your position, one reads the picked heroes, and one saves pictures on your PC.
 - Your matches stay on your PC. It goes online for item pictures and the list of patches from Valve, for updates from this page, and for the voices or Claude if you turn those on.
 
 This page only holds the finished app. Lookout isn't made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.
