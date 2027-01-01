@@ -51,6 +51,7 @@ dt{font-weight:800;font-size:21px;line-height:1.2;margin-bottom:4px}dd{margin:0;
 .start{background:var(--mid)}
 .start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
 ol{margin:0;padding:0 0 0 1.4em;display:grid;gap:22px}
+.off{grid-column:-2;max-width:62ch}.off summary{cursor:pointer;font-weight:600}.off p{margin:10px 0 0}.off code{display:inline-block;font-size:.95em}
 li::marker{font:700 25px Grenze,Georgia,serif;color:var(--mint)}
 li{padding-left:8px}
 .trust .in{display:grid;gap:32px}
@@ -121,6 +122,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <li><h3>Connect it to Dota 2</h3><p>Its window shows the two steps: one launch option in Steam, and Borderless Window in Dota’s video settings.</p></li>
 <li><h3>Keep it up to date</h3><p>Right-click Lookout’s icon next to the clock and choose <b>Check for updates</b>. Your settings, recordings and summaries stay.</p></li>
 </ol>
+<details class="off"><summary>How to remove it</summary><p>Press <b>Remove from Dota 2</b> in Lookout’s window, take <code>-gamestateintegration</code> out of Dota’s launch options in Steam, quit Lookout and delete the file. Your settings, summaries and recordings are in <code>%APPDATA%\lookout</code>: delete that folder too if you don’t want them.</p></details>
 </div></section>
 <section class="band trust" id="touches"><div class="in">
 <h2>What it touches, and what it doesn’t</h2>
