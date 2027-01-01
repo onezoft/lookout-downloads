@@ -134,6 +134,47 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <footer><div class="in"><p>Lookout isn’t made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.</p><a href="https://github.com/onezoft/lookout-downloads/releases">All versions</a></div></footer>
 <script>
 // The newest versions, from GitHub's public list. Without an answer the page stays as it is, with "All versions" below.
+// Versions from before releases carried their own notes.
+const older = {
+ "v0.1.95": [
+  "When an enemy is usually about to have an item such as Blink Dagger or Black King Bar, a card says so and what to do.",
+  "The farm check comes more often and also looks at your level and gold. When you are behind, it says what helps.",
+  "Write your own note for a hero. It shows from the pick until the match starts.",
+  "Before a match you are told when Dota has had a large patch and the advice is from before it."
+ ],
+ "v0.1.92": [
+  "Advice on which hero to pick, from the heroes on the pick screen, if you let it read them.",
+  "Your progress over your last matches, and how you compare with players of your rank.",
+  "The summary says who killed you most and what went well."
+ ],
+ "v0.1.83": [
+  "It can read your position from the pick screen, if you turn that on.",
+  "A farm check at 5, 10, 15 and 20 minutes."
+ ],
+ "v0.1.80": [
+  "The next skill is also marked for Rubick, Doom, Invoker and heroes with five skills."
+ ],
+ "v0.1.78": [
+  "The next skill is marked on Dota’s own skill bar.",
+  "Each kind of card has its own sign, colour and shape, with fewer words."
+ ],
+ "v0.1.76": [
+  "Advice for when your team is behind.",
+  "\"Go back\" follows how likely you are to die, learned from real matches.",
+  "How to play for every hero.",
+  "The words of a spoken question show while you speak."
+ ],
+ "v0.1.70": [
+  "Better calls: a push is asked for only when it is likely to work, and Roshan only when you are ahead and near."
+ ],
+ "v0.1.67": [
+  "A guide for every hero.",
+  "Claude knows more about your match when you ask a question: skill points, talents, teammates’ large items, damaged towers."
+ ],
+ "v0.1.61": [
+  "The first public version."
+ ]
+}
 fetch('https://api.github.com/repos/onezoft/lookout-downloads/releases?per_page=20').then((r) => r.ok ? r.json() : []).then((all) => {
   const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e }
   const out = all.filter((r) => !r.draft && !r.prerelease)
@@ -142,14 +183,14 @@ fetch('https://api.github.com/repos/onezoft/lookout-downloads/releases?per_page=
   const line = document.getElementById('version')
   line.textContent = `Version ${number(out[0])}, ${day(out[0])}`
   line.hidden = false
-  const told = out.map((r) => ({ r, lines: (r.body || '').split(/\r?\n/).filter((l) => l.startsWith('- ')) })).filter((x) => x.lines.length).slice(0, 5)
+  const told = out.map((r) => ({ r, lines: (r.body || '').split(/\r?\n/).filter((l) => l.startsWith('- ')).map((l) => l.slice(2)) })).map((x) => x.lines.length ? x : { r: x.r, lines: older[x.r.tag_name] || [] }).filter((x) => x.lines.length).slice(0, 5)
   if (told.length === 0) return
   const news = document.getElementById('new')
   for (const { r, lines } of told) {
     const one = el('article'), head = el('h3', `Version ${number(r)}`), when = el('time', day(r)), list = el('ul')
     when.dateTime = r.published_at
     head.append(when)
-    for (const l of lines) list.append(el('li', l.slice(2)))
+    for (const l of lines) list.append(el('li', l))
     one.append(head, list)
     news.firstElementChild.append(one)
   }
