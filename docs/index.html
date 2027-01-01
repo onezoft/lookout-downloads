@@ -13,7 +13,7 @@
 @font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Alegreya Sans';font-weight:800;font-display:swap;src:url(fonts/alegreya-sans-latin-800-normal.woff2) format('woff2')}
-:root{--ink:#eef3ea;--soft:#c3d3cd;--deep:#0f2427;--mid:#17363a;--mint:#a5e6cd;--clay:#3a1f1d;--orange:#ff9d4d}
+:root{--ink:#eef3ea;--soft:#c3d3cd;--deep:#0f2427;--mid:#17363a;--mint:#a5e6cd;--glass:#0a1e1f;--orange:#ff9d4d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--ink);color-scheme:dark;font:400 18px/1.5 'Alegreya Sans',Calibri,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}
@@ -38,7 +38,7 @@ nav a{padding:10px 0}
 .hero small + small{margin-top:7px}
 @media (max-width:820px){.tower{display:none}}
 .cards{display:grid;gap:18px;justify-items:start}
-.card{display:flex;background:var(--clay);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-weight:700;line-height:1.25}
+.card{display:flex;background:var(--glass);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-weight:700;line-height:1.25}
 .card i{flex:none;width:36px;display:grid;place-items:center;background:var(--c)}
 .card i svg{width:22px;height:22px}
 .card div{padding:11px 20px 12px 14px}
@@ -78,7 +78,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0f2c35"/><stop offset="1" stop-color="#2d6a68"/></linearGradient><linearGradient id="r" x2="0" y2="1"><stop stop-color="#5fb5a6"/><stop offset="1" stop-color="#1d565c"/></linearGradient>
 <g id="t"><path d="M0-150C24-112 44-84 46-54 34-58 26-56 22-50 40-30 58-12 60 14 20 28-20 28-60 14-58-12-40-30-22-50-26-56-34-58-46-54-44-84-24-112 0-150Z"/><path d="M-7 14H7V44H-7Z"/></g></defs>
-<path fill="url(#s)" d="M0 0H1440V800H0Z"/><circle cx="1130" cy="150" r="58" fill="#e4f3dc"/><circle cx="1152" cy="138" r="52" fill="#143741"/>
+<path fill="url(#s)" d="M0 0H1440V800H0Z"/><circle cx="1130" cy="200" r="58" fill="#e4f3dc"/><circle cx="1152" cy="188" r="52" fill="#143741"/>
 <path fill="#24595b" d="M0 430C160 350 250 380 390 330 520 285 620 372 770 350 930 326 1010 250 1160 292 1290 326 1360 290 1440 306V800H0Z"/>
 <path fill="#1b484c" d="M0 520C200 450 330 500 520 462 720 424 860 500 1040 452 1200 410 1330 452 1440 430V800H0Z"/>
 <g fill="#143b40"><use href="#t" transform="translate(90 500)"/><use href="#t" transform="translate(210 486) scale(.8)"/><use href="#t" transform="translate(1290 440) scale(.9)"/><use href="#t" transform="translate(1390 462) scale(1.15)"/><use href="#t" transform="translate(700 470) scale(.7)"/><use href="#t" transform="translate(775 480) scale(.9)"/></g>
@@ -111,7 +111,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <dl>
 <div><dt>Before the match</dt><dd>Which hero to pick, if you let it read the picks from your screen. Then starting items and the first skill points for your hero.</dd></div>
 <div><dt>While you play</dt><dd>The next item and why, the next skill point and talent, neutral items, rune and Roshan timers, and when to push or back off.</dd></div>
-<div><dt>In fights</dt><dd>What to use first, on whom, and where to stand.</dd></div>
+<div><dt>Before a fight</dt><dd>What to use first, on whom, and where to stand.</dd></div>
 <div><dt>When you die</dt><dd>What went wrong and what to do about it.</dd></div>
 <div><dt>After the match</dt><dd>What cost you most, how you compare with other players of your rank, whether you are getting better, and one habit to work on.</dd></div>
 <div><dt>If you like, ask Claude</dt><dd>Ask by voice or typing and get an answer from your own match. Off until you add your own key from Anthropic, who bill you for what you use.</dd></div>
@@ -124,7 +124,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <li><h3>Download and run Lookout.exe</h3></li>
 <li id="warning"><h3>Windows will warn you</h3><p>The app isn’t signed with a bought certificate. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
 <li><h3>Connect it to Dota 2</h3><p>Its window shows the two steps: one launch option in Steam, and Borderless Window in Dota’s video settings.</p></li>
-<li><h3>Keep it up to date</h3><p>Right-click Lookout’s icon next to the clock and choose <b>Check for updates</b>. Your settings, recordings and summaries stay.</p></li>
+<li><h3>Keep it up to date</h3><p>Lookout looks for a new version once a day and tells you when there is one. To look now, right-click its icon next to the clock and choose <b>Check for updates</b>. Your settings, recordings and summaries stay.</p></li>
 </ol>
 <details class="off"><summary>How to remove it</summary><p>Press <b>Remove from Dota 2</b> in Lookout’s window, take <code>-gamestateintegration</code> out of Dota’s launch options in Steam, quit Lookout and delete the file. Your settings, summaries and recordings are in <code>%APPDATA%\lookout</code>: delete that folder too if you don’t want them.</p></details>
 </div></section>
@@ -137,7 +137,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 </div></div></section>
 <section class="band news" id="new" hidden><div class="in"><h2>What’s new</h2></div></section>
 </main>
-<footer><div class="in"><p>Lookout isn’t made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.</p><a href="https://github.com/onezoft/lookout-downloads/releases">All versions</a></div></footer>
+<footer><div class="in"><p>Lookout isn’t made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.</p><a href="https://github.com/onezoft/lookout-downloads/issues">Report a problem</a><a href="https://github.com/onezoft/lookout-downloads/releases">All versions</a></div></footer>
 <script>
 // The newest versions, from GitHub's public list. Without an answer the page stays as it is, with "All versions" below.
 // Versions from before releases carried their own notes.
@@ -189,7 +189,7 @@ fetch('https://api.github.com/repos/onezoft/lookout-downloads/releases?per_page=
   const line = document.getElementById('version')
   line.textContent = `Version ${number(out[0])}, ${day(out[0])}`
   line.hidden = false
-  const told = out.map((r) => ({ r, lines: (r.body || '').split(/\r?\n/).filter((l) => l.startsWith('- ')).map((l) => l.slice(2)) })).map((x) => x.lines.length ? x : { r: x.r, lines: older[x.r.tag_name] || [] }).filter((x) => x.lines.length).slice(0, 5)
+  const told = out.map((r) => ({ r, lines: (r.body || '').split(/\r?\n/).filter((l) => l.startsWith('- ')).map((l) => l.slice(2)) })).map((x) => x.lines.length ? x : { r: x.r, lines: older[x.r.tag_name] || [] }).filter((x) => x.lines.length).slice(0, 3)
   if (told.length === 0) return
   const news = document.getElementById('new')
   for (const { r, lines } of told) {

@@ -14,7 +14,7 @@ Website: [onezoft.github.io/lookout-downloads](https://onezoft.github.io/lookout
 
 - **Before the match:** which hero to pick, if you let it read the picks from your screen, then starting items and the first skill points for your hero.
 - **While you play:** the next item and why, the next skill point and talent, neutral items, rune and Roshan timers, and calls such as when to push or to back off.
-- **In fights:** what to use first, on whom, and where to stand.
+- **Before a fight:** what to use first, on whom, and where to stand.
 - **When you die:** what went wrong and what to do about it.
 - **After the match:** what cost you most, how you compare with other players of your rank, whether you are getting better, and one habit to work on.
 - **If you like:** ask a question by voice or by typing and Claude answers from your match. This is off until you turn it on and add your own key from Anthropic, who bill you for what you use.
