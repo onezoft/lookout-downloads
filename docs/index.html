@@ -56,14 +56,21 @@ li{padding-left:8px}
 .trust .in{display:grid;gap:32px}
 .trust .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 44px;color:var(--soft)}
 .trust h3{color:var(--ink)}
+.news{background:var(--mid)}
+.news .in{display:grid;gap:36px}
+.news article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 44px}
+.news h3{font-size:25px;margin:0}
+.news time{display:block;font-size:17px;font-weight:400;color:var(--soft)}
+.news ul{margin:0;padding:0 0 0 1.1em;display:grid;gap:8px;max-width:62ch}
+.news li{padding-left:4px}.news li::marker{color:var(--mint)}
 footer{padding:28px max(5vw,20px) 40px;background:#0a191b;color:var(--soft);font-size:16px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-@media(max-width:820px){.hero .in,.start .in{grid-template-columns:minmax(0,1fr)}.hero{padding-top:128px}}
-@media(max-width:460px){nav b{flex-basis:100%}.card:nth-child(n){margin-left:0}}
+@media(max-width:820px){.hero .in,.start .in,.news article{grid-template-columns:minmax(0,1fr)}.hero{padding-top:128px}}
+@media(max-width:460px){nav b{flex-basis:100%}#to-new{display:none}.card:nth-child(n){margin-left:0}}
 </style>
 </head>
 <body>
-<nav><div class="in"><b>Lookout</b><a href="#does">What it does</a><a href="#start">Get started</a><a href="#touches">What it touches</a></div></nav>
+<nav><div class="in"><b>Lookout</b><a href="#does">What it does</a><a href="#start">Get started</a><a href="#touches">What it touches</a><a href="#new" id="to-new" hidden>What’s new</a></div></nav>
 <header class="hero">
 <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0f2c35"/><stop offset="1" stop-color="#2d6a68"/></linearGradient><linearGradient id="r" x2="0" y2="1"><stop stop-color="#5fb5a6"/><stop offset="1" stop-color="#1d565c"/></linearGradient>
@@ -84,6 +91,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <p>What to buy, what to level, where to stand and what is about to happen, while you play.</p>
 <a class="get" id="download" href="https://github.com/onezoft/lookout-downloads/releases/latest/download/Lookout.exe">Download for Windows</a>
 <small>Free, in beta. 64-bit Windows 10 or 11.</small>
+<small id="version" hidden></small>
 </div>
 <div class="cards" role="group" aria-label="Examples of the cards Lookout shows">
 <div class="card" style="--c:#7fd08a"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10201a" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path fill="#10201a" stroke="none" d="M12 7l4 5-4 5-4-5Z"/></svg></i><div><strong class="name">Black King Bar</strong><span>Their magic damage is what kills you</span></div></div>
@@ -121,7 +129,36 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-betwe
 <div><h3>Your screen</h3><p>It looks only if you ask it to. Three switches, all off at first and all only for the pick phase: one reads your position, one reads the picked heroes, and one saves pictures on your PC.</p></div>
 <div><h3>Your matches</h3><p>They stay on your PC. Lookout goes online for item pictures and the list of patches from Valve, for updates from GitHub, and for the voices or Claude if you turn those on.</p></div>
 </div></div></section>
+<section class="band news" id="new" hidden><div class="in"><h2>What’s new</h2></div></section>
 </main>
 <footer><div class="in"><p>Lookout isn’t made or endorsed by Valve. Dota 2 is a trademark of Valve Corporation.</p><a href="https://github.com/onezoft/lookout-downloads/releases">All versions</a></div></footer>
+<script>
+// The newest versions, from GitHub's public list. Without an answer the page stays as it is, with "All versions" below.
+fetch('https://api.github.com/repos/onezoft/lookout-downloads/releases?per_page=20').then((r) => r.ok ? r.json() : []).then((all) => {
+  const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e }
+  const out = all.filter((r) => !r.draft && !r.prerelease)
+  if (out.length === 0) return
+  const number = (r) => r.tag_name.replace(/^v/, ''), day = (r) => new Date(r.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const line = document.getElementById('version')
+  line.textContent = `Version ${number(out[0])}, ${day(out[0])}`
+  line.hidden = false
+  const told = out.map((r) => ({ r, lines: (r.body || '').split(/\r?\n/).filter((l) => l.startsWith('- ')) })).filter((x) => x.lines.length).slice(0, 5)
+  if (told.length === 0) return
+  const news = document.getElementById('new')
+  for (const { r, lines } of told) {
+    const one = el('article'), head = el('h3', `Version ${number(r)}`), when = el('time', day(r)), list = el('ul')
+    when.dateTime = r.published_at
+    head.append(when)
+    for (const l of lines) list.append(el('li', l.slice(2)))
+    one.append(head, list)
+    news.firstElementChild.append(one)
+  }
+  news.hidden = false
+  document.getElementById('to-new').hidden = false
+  const more = el('a', 'What’s new'); more.href = '#new'
+  line.append(' · ', more)
+  if (location.hash === '#new') news.scrollIntoView()
+}).catch(() => {})
+</script>
 </body>
 </html>
