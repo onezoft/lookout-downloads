@@ -17,7 +17,7 @@ Website: [onezoft.github.io/lookout-downloads](https://onezoft.github.io/lookout
 - **Before a fight:** what to use first, on whom, and where to stand.
 - **When you die:** what went wrong and what to do about it.
 - **After the match:** what cost you most, how you compare with other players of your rank, whether you are getting better, and one habit to work on.
-- **If you like:** ask a question by voice or by typing and Claude answers from your match. This is off until you turn it on and add your own key from Anthropic, who bill you for what you use.
+- **If you like:** ask a question by voice or by typing. Lookout itself answers about timers, items, skills and enemies. With your own key from Anthropic, who bill you for what you use, Claude answers the rest.
 
 You choose how much of this you see, and every part can be turned off.
 
